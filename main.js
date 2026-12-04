@@ -25,10 +25,8 @@
     });
   }
 
-  var CONTACT_EMAIL = "kermani_mohammad@hotmail.com";
-  var CONTACT_FORM_ACTION = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
+  var CONTACT_EMAIL = "info@homadynamics.com";
   var CONTACT_SUBJECT = "HomaDynamics.com — Contact form submission";
-  var CONTACT_TIMEZONE = "America/New_York";
 
   var form = document.getElementById("contact-form");
   var statusEl = document.getElementById("form-status");
@@ -66,47 +64,42 @@
         return;
       }
 
+      var key = window.__HOMADYNAMICS_WEB3FORMS_KEY__;
+      if (!key) {
+        statusEl.textContent =
+          "Could not send. Please email " + CONTACT_EMAIL + " directly.";
+        return;
+      }
+
       statusEl.textContent = "Sending…";
       if (submitBtn) submitBtn.disabled = true;
 
-      var fd = new FormData(form);
-      fd.set("_subject", CONTACT_SUBJECT);
-      fd.set("_replyto", form.querySelector("#email").value);
-      fd.set("_captcha", "false");
-      fd.set(
-        "Submitted at (EST)",
-        new Intl.DateTimeFormat("en-US", {
-          timeZone: CONTACT_TIMEZONE,
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false,
-          timeZoneName: "short",
-        }).format(new Date())
-      );
-
-      fetch(CONTACT_FORM_ACTION, {
+      fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        body: fd,
-        headers: { Accept: "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: key,
+          name: name,
+          email: email,
+          message: message,
+          subject: CONTACT_SUBJECT,
+          from_name: "HomaDynamics website",
+        }),
       })
         .then(function (res) {
-          return res.json().then(function (data) {
-            return { ok: res.ok, data: data };
-          });
+          return res.json();
         })
-        .then(function (result) {
-          if (result.ok) {
+        .then(function (data) {
+          if (data && data.success) {
             statusEl.textContent = "Thanks — we'll get back to you within 48 hours.";
             form.reset();
           } else {
-            var msg =
-              (result.data && (result.data.message || result.data.error)) ||
+            statusEl.textContent =
+              (data && (data.message || data.error)) ||
               "Could not send. Please try again or email " + CONTACT_EMAIL + " directly.";
-            statusEl.textContent = msg;
           }
         })
         .catch(function () {
@@ -121,4 +114,5 @@
         });
     });
   }
+
 })();

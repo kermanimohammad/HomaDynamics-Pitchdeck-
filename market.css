@@ -1,0 +1,217 @@
+/* Market opportunity — refreshed layout */
+#market.homa-market {
+  position: relative;
+}
+
+.homa-market-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.homa-market-top {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 960px) {
+  .homa-market-top {
+    grid-template-columns: 1.4fr 0.9fr;
+    align-items: start;
+    gap: 2rem;
+  }
+}
+
+#market.homa-market .eyebrow {
+  margin-bottom: 0.85rem;
+}
+
+.homa-market-title {
+  font-family: inherit;
+  font-size: clamp(1.85rem, 3.5vw, 2.85rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: #f8fafc;
+  margin: 0 0 0.85rem;
+}
+
+.homa-market-title__accent {
+  color: #4dd2ff;
+}
+
+.homa-market-lead {
+  margin: 0;
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  max-width: 40rem;
+}
+
+.homa-market-stat {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 1rem;
+  padding: 1.25rem 1.35rem;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.homa-market-stat__label {
+  margin: 0 0 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.homa-market-stat__value {
+  margin: 0;
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #4dd2ff;
+}
+
+.homa-market-stat__meta {
+  margin: 0.45rem 0 0;
+  color: rgba(226, 232, 240, 0.8);
+  font-size: 0.95rem;
+}
+
+.homa-market-stat__source {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: rgba(148, 163, 184, 0.75);
+}
+
+.homa-market-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 900px) {
+  .homa-market-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.homa-market-panel {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 1.1rem;
+  padding: 1.4rem 1.35rem 1.45rem;
+  background:
+    linear-gradient(165deg, rgba(30, 41, 59, 0.55), rgba(2, 6, 23, 0.35));
+}
+
+.homa-market-panel__kicker {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+
+.homa-market-panel__kicker.is-beachhead {
+  color: #4dd2ff;
+}
+
+.homa-market-panel__kicker.is-expansion {
+  color: #fb923c;
+}
+
+.homa-market-panel__title {
+  margin: 0 0 0.7rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.2;
+}
+
+.homa-market-panel__body {
+  margin: 0 0 1.25rem;
+  color: rgba(203, 213, 225, 0.88);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.homa-market-metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.95rem;
+}
+
+@media (min-width: 520px) {
+  .homa-market-metrics {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+  }
+}
+
+.homa-market-metric__value {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #4dd2ff;
+  line-height: 1.15;
+}
+
+.homa-market-metric__label {
+  margin: 0.3rem 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.9);
+  line-height: 1.35;
+}
+
+.homa-market-start-title {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
+
+.homa-market-start-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 800px) {
+  .homa-market-start-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.homa-market-start-card {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 1rem;
+  padding: 1.2rem 1.15rem 1.25rem;
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.homa-market-start-card__title {
+  margin: 0 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.homa-market-start-card__body {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(203, 213, 225, 0.88);
+}
+
+.homa-market-sources {
+  margin: 1.5rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: rgba(148, 163, 184, 0.65);
+}

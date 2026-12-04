@@ -1,0 +1,701 @@
+/* Shared inner container — align with site .container-narrow */
+.homa-usecases-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Product-style recommendation cards — HomaDynamics in action */
+#in-action.homa-usecases {
+  position: relative;
+  overflow: hidden;
+}
+
+#in-action.homa-usecases::before {
+  content: "";
+  position: absolute;
+  inset: 12% auto auto 8%;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.14), transparent 68%);
+  pointer-events: none;
+  filter: blur(8px);
+}
+
+#in-action.homa-usecases::after {
+  content: "";
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 146, 60, 0.12), transparent 70%);
+  pointer-events: none;
+  filter: blur(10px);
+}
+
+#in-action.homa-usecases .eyebrow {
+  margin-bottom: 0.85rem;
+}
+
+.homa-usecases .homa-usecases-title {
+  font-family: inherit;
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #f8fafc;
+  max-width: 22ch;
+  margin: 0 0 0.75rem;
+}
+
+.homa-usecases .homa-usecases-lead {
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  max-width: 42rem;
+  margin: 0 0 2.25rem;
+}
+
+.homa-usecases-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .homa-usecases-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.15rem;
+    align-items: stretch;
+  }
+}
+
+@keyframes homa-rec-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes homa-pulse-dot {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.35);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0);
+  }
+}
+
+@keyframes homa-shimmer-line {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.homa-rec-card {
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.18);
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(165deg, rgba(30, 41, 59, 0.92), rgba(2, 6, 23, 0.78));
+  color: #e2e8f0;
+  border-radius: 1.2rem;
+  padding: 1.2rem 1.2rem 1.05rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+  transform: translateY(0);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  animation: homa-rec-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+.homa-rec-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    rgba(251, 146, 60, 0.85),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: homa-shimmer-line 4.5s linear infinite;
+  opacity: 0.85;
+}
+
+.homa-rec-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -35% auto;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.homa-rec-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent) 45%, rgba(148, 163, 184, 0.25));
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.42),
+    0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.homa-rec-card--sky {
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.2);
+}
+
+.homa-rec-card--teal {
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.18);
+}
+
+.homa-rec-card--amber {
+  --accent: #fb923c;
+  --accent-soft: rgba(251, 146, 60, 0.2);
+}
+
+.homa-rec-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.homa-rec-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.homa-rec-card__live {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #34d399;
+  animation: homa-pulse-dot 1.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.homa-rec-card__meta {
+  font-size: 0.78rem;
+  color: rgba(148, 163, 184, 0.9);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.homa-rec-card__headline {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f8fafc;
+  margin: 0 0 0.85rem;
+  transition: color 0.25s ease;
+}
+
+.homa-rec-card:hover .homa-rec-card__headline {
+  color: #ffffff;
+}
+
+.homa-rec-card__reason {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(203, 213, 225, 0.82);
+  margin: 0 0 0.95rem;
+  transition: color 0.25s ease;
+}
+
+.homa-rec-card__reason strong {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.homa-rec-card:hover .homa-rec-card__reason {
+  color: rgba(226, 232, 240, 0.92);
+}
+
+.homa-rec-card__divider {
+  border: 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  margin: 0 0 0.85rem;
+}
+
+.homa-rec-card__metrics {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.homa-rec-card__metrics li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  padding: 0.35rem 0.45rem;
+  border-radius: 0.55rem;
+  transition: background 0.25s ease;
+}
+
+.homa-rec-card:hover .homa-rec-card__metrics li {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.homa-rec-card__metrics .label {
+  color: rgba(148, 163, 184, 0.92);
+}
+
+.homa-rec-card__metrics .value {
+  color: #f1f5f9;
+  font-weight: 600;
+  text-align: right;
+}
+
+.homa-rec-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-top: auto;
+}
+
+.homa-rec-card__actions button {
+  appearance: none;
+  border-radius: 999px;
+  padding: 0.58rem 0.75rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.homa-rec-card__actions button:active {
+  transform: scale(0.97);
+}
+
+.homa-rec-card__approve {
+  background: linear-gradient(90deg, #38bdf8, #fb923c);
+  color: #041016;
+  border: 0;
+}
+
+.homa-rec-card__approve:hover {
+  filter: brightness(1.06);
+}
+
+.homa-rec-card__decline {
+  background: rgba(15, 23, 42, 0.45);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.homa-rec-card__decline:hover {
+  border-color: rgba(226, 232, 240, 0.45);
+  background: rgba(30, 41, 59, 0.7);
+}
+
+.homa-rec-card__caption {
+  margin: 0.7rem 0 0;
+  font-size: 0.72rem;
+  font-style: italic;
+  color: rgba(148, 163, 184, 0.78);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homa-rec-card,
+  .homa-rec-card::before,
+  .homa-rec-card__live {
+    animation: none !important;
+  }
+
+  .homa-rec-card:hover {
+    transform: none;
+  }
+}
+
+.homa-usecases-prompt {
+  margin-top: 2.5rem;
+  padding: 1.5rem 1.35rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.72), rgba(2, 6, 23, 0.55));
+  backdrop-filter: blur(10px);
+}
+
+.homa-usecases-prompt__title {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+}
+
+.homa-usecases-prompt__lead {
+  margin: 0 0 1.15rem;
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  max-width: 46rem;
+}
+
+.homa-usecases-prompt__form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.homa-usecases-prompt__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+.homa-usecases-prompt__input {
+  width: 100%;
+  resize: vertical;
+  min-height: 7rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.75);
+  color: #f8fafc;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.homa-usecases-prompt__input::placeholder {
+  color: rgba(148, 163, 184, 0.55);
+}
+
+.homa-usecases-prompt__input:focus {
+  border-color: rgba(56, 189, 248, 0.65);
+}
+
+.homa-usecases-prompt__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.homa-usecases-prompt__submit {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.35rem;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  cursor: pointer;
+  color: #041016;
+  background: linear-gradient(90deg, #38bdf8, #fb923c);
+}
+
+.homa-usecases-prompt__submit:hover {
+  filter: brightness(1.05);
+}
+
+.homa-usecases-prompt__hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: rgba(148, 163, 184, 0.8);
+}
+
+/* Compact top nav + Product dropdown */
+header nav > ul {
+  gap: 1.25rem !important;
+  flex-wrap: nowrap;
+}
+
+header nav > ul > li > a {
+  white-space: nowrap;
+}
+
+.homa-nav-dropdown {
+  position: relative;
+  list-style: none;
+}
+
+.homa-nav-dropdown__btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.homa-nav-dropdown__btn:hover,
+.homa-nav-dropdown.is-open .homa-nav-dropdown__btn {
+  color: hsl(var(--foreground, 210 40% 98%));
+}
+
+.homa-nav-dropdown__chevron {
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+}
+
+.homa-nav-dropdown.is-open .homa-nav-dropdown__chevron {
+  transform: rotate(180deg);
+}
+
+.homa-nav-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  min-width: 13.5rem;
+  margin: 0;
+  padding: 0.45rem;
+  list-style: none;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.94));
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s ease;
+  z-index: 60;
+}
+
+.homa-nav-dropdown.is-open .homa-nav-dropdown__menu,
+.homa-nav-dropdown:hover .homa-nav-dropdown__menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.homa-nav-dropdown:hover .homa-nav-dropdown__chevron,
+.homa-nav-dropdown.is-open .homa-nav-dropdown__chevron {
+  transform: rotate(180deg);
+}
+
+.homa-nav-dropdown__menu a {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.55rem;
+  color: rgba(226, 232, 240, 0.85);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.homa-nav-dropdown__menu a:hover {
+  background: rgba(56, 189, 248, 0.12);
+  color: #f8fafc;
+}
+
+/* ── Capabilities / Use cases — match site dark theme ── */
+#use-cases.homa-capabilities {
+  position: relative;
+}
+
+.homa-capabilities .homa-cap-panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.homa-capabilities .homa-cap-header {
+  margin-bottom: 2rem;
+}
+
+#use-cases.homa-capabilities .eyebrow {
+  margin-bottom: 0.85rem;
+}
+
+.homa-capabilities .homa-cap-title {
+  font-family: inherit;
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #f8fafc;
+  margin: 0 0 0.75rem;
+  max-width: none;
+}
+
+.homa-capabilities .homa-cap-lead {
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  max-width: 44rem;
+  margin: 0;
+}
+
+.homa-cap-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.homa-cap-divider {
+  border: 0;
+  height: 1px;
+  margin: 1.35rem 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(148, 163, 184, 0.35) 10%,
+    rgba(148, 163, 184, 0.35) 90%,
+    transparent
+  );
+}
+
+.homa-cap-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .homa-cap-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .homa-cap-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.homa-cap-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  background:
+    linear-gradient(165deg, rgba(30, 41, 59, 0.92), rgba(2, 6, 23, 0.78));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 1.2rem;
+  padding: 1.2rem 1.15rem 1.25rem;
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.homa-cap-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.4);
+}
+
+.homa-cap-card__badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.9rem;
+  line-height: 1.2;
+}
+
+.homa-cap-card__badge.is-now {
+  color: #bbf7d0;
+  background: rgba(22, 163, 74, 0.18);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.homa-cap-card__badge.is-next {
+  color: #cbd5e1;
+  background: rgba(100, 116, 139, 0.22);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.homa-cap-card__title {
+  margin: 0 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.3;
+}
+
+.homa-cap-card__body {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(203, 213, 225, 0.88);
+  flex: 1;
+}
+
+.homa-cap-card__body.is-spaced {
+  margin-top: 0.4rem;
+}
