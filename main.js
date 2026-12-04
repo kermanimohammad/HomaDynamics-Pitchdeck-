@@ -64,7 +64,9 @@
         return;
       }
 
-      var key = window.__HOMADYNAMICS_WEB3FORMS_KEY__;
+      var key =
+        window.__HOMADYNAMICS_SPLITFORMS_KEY__ ||
+        window.__HOMADYNAMICS_WEB3FORMS_KEY__;
       if (!key) {
         statusEl.textContent =
           "Could not send. Please email " + CONTACT_EMAIL + " directly.";
@@ -74,7 +76,7 @@
       statusEl.textContent = "Sending…";
       if (submitBtn) submitBtn.disabled = true;
 
-      fetch("https://api.web3forms.com/submit", {
+      fetch("https://splitforms.com/api/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -86,7 +88,8 @@
           email: email,
           message: message,
           subject: CONTACT_SUBJECT,
-          from_name: "HomaDynamics website",
+          botcheck: "",
+          form_loaded_at: Date.now(),
         }),
       })
         .then(function (res) {
