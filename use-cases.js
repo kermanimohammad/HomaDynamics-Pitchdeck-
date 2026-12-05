@@ -358,7 +358,26 @@
     var inner = el("div", "homa-usecases-inner");
     var panel = el("div", "homa-cap-panel");
 
-    var header = el("div", "homa-cap-header");
+    var split = el("div", "homa-usecases-split");
+
+    var media = el("div", "homa-usecases-split__media");
+    var frame = el("div", "homa-media homa-usecases-visual");
+    var img = document.createElement("img");
+    img.src = "./assets/media/07.jpg";
+    img.alt = "Portfolio view for retrofit prioritization across multiple buildings";
+    img.loading = "lazy";
+    img.decoding = "async";
+    frame.appendChild(img);
+    media.appendChild(frame);
+    media.appendChild(
+      el(
+        "p",
+        "homa-media__caption",
+        "From a single asset to a portfolio — prioritize where energy, CO₂ and ROI move first."
+      )
+    );
+
+    var header = el("div", "homa-cap-header homa-usecases-split__copy");
     header.appendChild(el("span", "eyebrow", "Use cases"));
     header.appendChild(
       el("h2", "homa-cap-title", "What you can do with HomaDynamics:")
@@ -370,7 +389,11 @@
         "We start with what matters most to owners and operators, and add each new capability once it is proven."
       )
     );
-    panel.appendChild(header);
+
+    // Image left, copy right (opposite of Problem/Solution)
+    split.appendChild(media);
+    split.appendChild(header);
+    panel.appendChild(split);
 
     var block = el("div", "homa-cap-block");
 
@@ -541,13 +564,21 @@
     if (problem) placeAfter(problem, solution);
 
     var caps = document.getElementById(CAPABILITIES_ID);
-    if (!caps) {
+    if (caps && !caps.querySelector(".homa-usecases-split")) {
+      var freshCaps = buildCapabilitiesSection();
+      caps.parentNode.replaceChild(freshCaps, caps);
+      caps = freshCaps;
+    } else if (!caps) {
       caps = buildCapabilitiesSection();
       solution.parentNode.insertBefore(caps, how || solution.nextSibling);
     }
 
     var showcase = document.getElementById(SECTION_ID);
-    if (!showcase) {
+    if (showcase && showcase.querySelector(".homa-media-slot, .homa-media-duo, .homa-media")) {
+      var freshShow = buildSection();
+      showcase.parentNode.replaceChild(freshShow, showcase);
+      showcase = freshShow;
+    } else if (!showcase) {
       showcase = buildSection();
       solution.parentNode.insertBefore(showcase, how || caps.nextSibling);
     }

@@ -28,7 +28,42 @@
   font-size: 1.05rem;
   line-height: 1.55;
   max-width: 40rem;
-  margin: 0 0 1.5rem;
+  margin: 0;
+}
+
+/* Video left, copy right */
+.homa-tech-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 0 0 1.75rem;
+}
+
+.homa-tech-split__media,
+.homa-tech-split__copy {
+  min-width: 0;
+  width: 100%;
+}
+
+.homa-tech-visual {
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+}
+
+.homa-tech-visual video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (min-width: 960px) {
+  .homa-tech-split {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+    gap: 1.75rem;
+  }
 }
 
 .homa-tech-rule {

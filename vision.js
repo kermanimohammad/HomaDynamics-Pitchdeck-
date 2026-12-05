@@ -30,6 +30,8 @@
   function buildInner() {
     var wrap = el("div", "homa-vision-wrap");
 
+    var layout = el("div", "homa-vision-layout");
+
     var inner = el("div", "homa-vision-inner");
     inner.appendChild(el("span", "eyebrow", "Our vision"));
 
@@ -45,7 +47,33 @@
         "We start with one building at a time. Our edge-first design runs the intelligence inside each building, without depending on a central cloud. Buildings can then coordinate their energy demand across a portfolio or a district: reducing combined peak demand, taking part in utility demand-response programs, and planning for renewable energy and storage."
       )
     );
-    wrap.appendChild(inner);
+    layout.appendChild(inner);
+
+    if (window.HomaMedia && typeof window.HomaMedia.figure === "function") {
+      var media = window.HomaMedia.figure({
+        src: "04.jpg",
+        alt: "Smart neighborhood with coordinated energy, airflow and climate layers",
+        ratioClass: "homa-media--16x9",
+        slotClass: "homa-vision-media",
+      });
+      layout.appendChild(media);
+    } else {
+      var fig = el(
+        "figure",
+        "homa-media-slot homa-media-slot--compact homa-vision-media"
+      );
+      var frame = el("div", "homa-media homa-media--16x9");
+      var img = document.createElement("img");
+      img.src = "./assets/media/04.jpg";
+      img.alt =
+        "Smart neighborhood with coordinated energy, airflow and climate layers";
+      img.loading = "lazy";
+      frame.appendChild(img);
+      fig.appendChild(frame);
+      layout.appendChild(fig);
+    }
+
+    wrap.appendChild(layout);
 
     var stagesWrap = el("div", "homa-vision-stages");
     var grid = el("div", "homa-vision-stages__grid");

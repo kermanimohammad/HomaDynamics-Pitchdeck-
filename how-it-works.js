@@ -24,17 +24,43 @@
     return node;
   }
 
+  function buildVideoBg() {
+    var bg = el("div", "homa-how-bg");
+    bg.setAttribute("aria-hidden", "true");
+
+    var video = document.createElement("video");
+    video.className = "homa-how-bg__video";
+    video.src = "./assets/media/01.mp4";
+    video.poster = "./assets/media/08.jpg";
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.autoplay = true;
+    video.preload = "metadata";
+    video.setAttribute("playsinline", "");
+    video.setAttribute("muted", "");
+    bg.appendChild(video);
+    bg.appendChild(el("div", "homa-how-bg__shade"));
+    video.play().catch(function () {});
+    return bg;
+  }
+
   function buildInner() {
-    var inner = el("div", "homa-how-inner");
-    inner.appendChild(el("span", "eyebrow", "How it works"));
-    inner.appendChild(el("h2", "homa-how-title", "How it works:"));
-    inner.appendChild(
+    var wrap = el("div", "homa-how-stage");
+    wrap.appendChild(buildVideoBg());
+
+    var content = el("div", "homa-how-stage__content");
+    var intro = el("div", "homa-how-intro");
+    intro.appendChild(el("span", "eyebrow", "How it works"));
+    intro.appendChild(el("h2", "homa-how-title", "How it works:"));
+    intro.appendChild(
       el(
         "p",
         "homa-how-lead",
         "The system gains authority in stages. Your team stays in control at every stage, and your existing safety controls always take priority."
       )
     );
+    content.appendChild(intro);
 
     var grid = el("div", "homa-how-grid");
     steps.forEach(function (step) {
@@ -44,20 +70,24 @@
       card.appendChild(el("p", "homa-how-card__body", step.body));
       grid.appendChild(card);
     });
-    inner.appendChild(grid);
-    return inner;
+    content.appendChild(grid);
+    wrap.appendChild(content);
+
+    return wrap;
   }
 
   function replaceHowSection() {
     var section = document.getElementById("how");
     if (!section) return false;
 
-    if (section.querySelector(".homa-how-inner")) {
-      section.classList.add("homa-how");
+    var stage = section.querySelector(".homa-how-stage");
+    var bgInsideStage = !!(stage && stage.querySelector(".homa-how-bg"));
+    if (stage && bgInsideStage) {
+      section.classList.add("homa-how", "homa-how--video");
       return true;
     }
 
-    section.classList.add("section", "homa-how");
+    section.classList.add("section", "homa-how", "homa-how--video");
     section.innerHTML = "";
     section.appendChild(buildInner());
 

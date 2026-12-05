@@ -1,0 +1,250 @@
+/* Shared media frames — dark theme, ratio-safe, compact by default */
+.homa-media {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #020617;
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.homa-media--16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.homa-media--wide {
+  aspect-ratio: 21 / 9;
+}
+
+.homa-media--4x3 {
+  aspect-ratio: 4 / 3;
+}
+
+.homa-media img,
+.homa-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.homa-media--contain img,
+.homa-media--contain video {
+  object-fit: contain;
+  background: #000;
+}
+
+.homa-media__caption {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(148, 163, 184, 0.85);
+}
+
+.homa-media-slot {
+  margin: 1.35rem 0 0;
+}
+
+.homa-media-slot--compact {
+  max-width: min(100%, 34rem);
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.homa-media-slot--full {
+  max-width: none;
+}
+
+.homa-media-slot--flush-top {
+  margin-top: 0;
+  margin-bottom: 1.35rem;
+}
+
+.homa-media-slot--after-lead {
+  margin: 0 0 1.5rem;
+}
+
+.homa-media-duo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  margin: 0 0 1.5rem;
+  max-width: min(100%, 44rem);
+}
+
+.homa-media-duo > .homa-media-slot {
+  margin: 0;
+  max-width: none;
+  height: 100%;
+}
+
+.homa-media-duo .homa-media {
+  height: 100%;
+}
+
+@media (min-width: 900px) {
+  .homa-media-duo {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 0.9rem;
+    align-items: stretch;
+  }
+}
+
+/* Hero video layer — full-bleed background (01Gemini ping-pong) */
+#top .absolute.inset-0,
+#top > div:first-child {
+  z-index: 0;
+}
+
+#top .homa-hero-media {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.78;
+  mix-blend-mode: screen;
+  filter: saturate(1.35) contrast(1.15) brightness(1.18);
+  pointer-events: none;
+}
+
+#top img.is-hidden {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #top .homa-hero-media {
+    opacity: 0.45;
+  }
+}
+
+/* Problem / Solution — text left, image right */
+.homa-problem-split,
+.homa-solution-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.homa-problem-split__copy .eyebrow,
+.homa-solution-split__copy .eyebrow {
+  margin-bottom: 0.85rem;
+}
+
+.homa-problem-split__media,
+.homa-solution-split__media {
+  width: 100%;
+  min-width: 0;
+}
+
+.homa-problem-visual,
+.homa-solution-visual {
+  aspect-ratio: 16 / 10;
+  border-radius: 1rem;
+}
+
+.homa-problem-visual img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.homa-solution-visual img {
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (min-width: 960px) {
+  .homa-problem-split {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .homa-solution-split {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.35fr);
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  .homa-problem-visual {
+    aspect-ratio: 4 / 3;
+  }
+
+  .homa-solution-visual {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Use cases — image left, text right */
+.homa-usecases-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 0 0 1.75rem;
+}
+
+.homa-usecases-split__media {
+  width: 100%;
+  min-width: 0;
+}
+
+.homa-usecases-split__copy {
+  min-width: 0;
+}
+
+.homa-usecases-visual {
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+}
+
+.homa-usecases-visual img {
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (min-width: 960px) {
+  .homa-usecases-split {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+    gap: 1.75rem;
+  }
+
+  .homa-usecases-visual {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 720px) {
+  .homa-media-slot--compact,
+  .homa-media-duo {
+    max-width: 100%;
+  }
+}
+
+.homa-vision-media {
+  margin-top: 2rem;
+  max-width: min(100%, 28rem);
+}
+
+@media (min-width: 960px) {
+  .homa-vision-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.75rem;
+    align-items: center;
+  }
+
+  .homa-vision-media {
+    margin-top: 0;
+    max-width: none;
+  }
+}

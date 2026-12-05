@@ -16,7 +16,9 @@
   function buildInner() {
     var inner = el("div", "homa-market-inner");
 
-    var top = el("div", "homa-market-top");
+    var split = el("div", "homa-market-split");
+
+    var copy = el("div", "homa-market-split__copy");
     var intro = el("div", "homa-market-intro");
     intro.appendChild(el("span", "eyebrow", "Market opportunity"));
 
@@ -33,15 +35,34 @@
         "We start in Canada, where reporting rules and a legislated net-zero target create demand now. We then expand to the United States, Europe and other markets with similar rules."
       )
     );
-    top.appendChild(intro);
+    copy.appendChild(intro);
 
     var stat = el("aside", "homa-market-stat");
     stat.appendChild(el("p", "homa-market-stat__label", "Global smart building market"));
     stat.appendChild(el("p", "homa-market-stat__value", "USD 548.5B"));
     stat.appendChild(el("p", "homa-market-stat__meta", "Projected by 2032"));
     stat.appendChild(el("p", "homa-market-stat__source", "Fortune Business Insights, 2025"));
-    top.appendChild(stat);
-    inner.appendChild(top);
+    copy.appendChild(stat);
+    split.appendChild(copy);
+
+    var media = el("div", "homa-market-split__media");
+    var frame = el("div", "homa-media homa-market-visual");
+    var img = document.createElement("img");
+    img.src = "./assets/media/01.jpg";
+    img.alt = "Building envelope, HVAC and efficiency upgrades for commercial stock";
+    img.loading = "lazy";
+    img.decoding = "async";
+    frame.appendChild(img);
+    media.appendChild(frame);
+    media.appendChild(
+      el(
+        "p",
+        "homa-media__caption",
+        "Commercial and institutional buildings are the first wave — dense HVAC loads and measurable savings."
+      )
+    );
+    split.appendChild(media);
+    inner.appendChild(split);
 
     var cols = el("div", "homa-market-cols");
 
@@ -119,7 +140,8 @@
     var section = document.getElementById("market");
     if (!section) return false;
 
-    if (section.querySelector(".homa-market-inner")) {
+    var existing = section.querySelector(".homa-market-inner");
+    if (existing && existing.querySelector(".homa-market-split")) {
       section.classList.add("homa-market");
       return true;
     }

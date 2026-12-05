@@ -569,6 +569,10 @@ header nav > ul > li > a {
   margin-bottom: 2rem;
 }
 
+.homa-capabilities .homa-usecases-split .homa-cap-header {
+  margin-bottom: 0;
+}
+
 #use-cases.homa-capabilities .eyebrow {
   margin-bottom: 0.85rem;
 }

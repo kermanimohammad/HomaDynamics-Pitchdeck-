@@ -9,17 +9,42 @@
   width: 100%;
 }
 
-.homa-market-top {
+/* Copy + market box left, image right */
+.homa-market-split {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 1.5rem;
+  align-items: center;
   margin-bottom: 1.75rem;
 }
 
+.homa-market-split__copy,
+.homa-market-split__media {
+  min-width: 0;
+  width: 100%;
+}
+
+.homa-market-split__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.homa-market-visual {
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+}
+
+.homa-market-visual img {
+  object-fit: cover;
+  object-position: center;
+}
+
 @media (min-width: 960px) {
-  .homa-market-top {
-    grid-template-columns: 1.4fr 0.9fr;
-    align-items: start;
-    gap: 2rem;
+  .homa-market-split {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.35fr);
+    gap: 1.75rem;
+    align-items: center;
   }
 }
 
