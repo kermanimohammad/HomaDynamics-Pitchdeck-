@@ -287,6 +287,7 @@ window.HOMA_I18N = {
     "CEO & Co-founder": "PDG et cofondatrice",
     "Strategy, fundraising, partnerships.": "Stratégie, financement, partenariats.",
     "CTO & Co-founder": "CTO et cofondateur",
+    "AI architecture and digital twins.": "Architecture d’IA et jumeaux numériques.",
     "Chief Scientist": "Scientifique en chef",
     "Physics-informed ML and building science.":
       "Apprentissage automatique fondé sur la physique et science du bâtiment.",
