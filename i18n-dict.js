@@ -175,8 +175,8 @@ window.HOMA_I18N = {
     "We fuse first-principles thermodynamics with machine learning. The result: models that respect physical reality, generalize across buildings, and stay accurate even with sparse data.":
       "Nous fusionnons la thermodynamique des premiers principes avec l’apprentissage automatique. Résultat : des modèles qui respectent la réalité physique, se généralisent d’un bâtiment à l’autre et restent précis même avec peu de données.",
     "AI optimization & control": "Optimisation et contrôle par IA",
-    "Reinforcement-learning agents run continuous what-if simulations against the twin, then push setpoints that minimize energy while honoring comfort, equipment and grid constraints.":
-      "Des agents d’apprentissage par renforcement simulent en continu des scénarios sur le jumeau, puis appliquent des consignes qui minimisent l’énergie tout en respectant le confort, les équipements et les contraintes du réseau.",
+    "Our controller plans hours ahead using forecasts of weather, occupancy and energy prices, then adjusts only the HVAC settings you approve, reducing energy use while keeping comfort, air quality and equipment within safe limits.":
+      "Notre contrôleur planifie plusieurs heures à l’avance à partir des prévisions météo, d’occupation et de prix de l’énergie, puis n’ajuste que les réglages CVC que vous approuvez, réduisant la consommation tout en maintenant confort, qualité de l’air et équipements dans des limites sûres.",
     "Hardware-free control": "Contrôle sans matériel",
     "We connect over BACnet, Modbus and existing IoT to your current BMS. No rip-and-replace. Deployment in weeks, not years — and ROI from day one.":
       "Nous nous connectons via BACnet, Modbus et l’IoT existant à votre GTB actuelle. Pas de remplacement complet. Déploiement en semaines, pas en années — et ROI dès le premier jour.",
