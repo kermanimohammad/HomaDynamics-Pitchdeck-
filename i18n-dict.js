@@ -87,6 +87,12 @@ window.HOMA_I18N = {
       "Le modèle identifie quelles mesures apportent une information nouvelle, pour ne stocker à long terme que celles-là.",
     "Request the technical overview": "Demander l’aperçu technique",
 
+    // Problem survey CTA
+    "How energy-efficient are your buildings?":
+      "Vos bâtiments sont-ils efficaces énergétiquement ?",
+    "5 minutes · for owners and operators":
+      "5 minutes · pour propriétaires et exploitants",
+
     // Use-case recommendation cards
     "What the system can recommend.": "Ce que le système peut recommander.",
     "In the advisory stage, HomaDynamics proposes actions with a physical reason your team can check — before anything runs automatically.":
