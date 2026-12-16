@@ -1,8 +1,8 @@
-# Homa Dynamics
+# HomaDynamics
 
 > AI-powered HVAC intelligence, hybrid digital twins, and supervised building optimization for existing BMS/BAS systems.
 
-Homa Dynamics is a software-first company. The commercial platform connects to existing building systems, builds hybrid physics + data twins, provides explainable diagnostics, and supports supervised control with operator approval. Free browser-based Homa Tools are educational calculators and are not connected to live building data.
+HomaDynamics is a software-first company. The commercial platform connects to existing building systems, builds hybrid physics + data twins, provides explainable diagnostics, and supports supervised control with operator approval. Free browser-based Homa Tools are educational calculators and are not connected to live building data.
 
 ## Site
 
@@ -23,7 +23,7 @@ Homa Dynamics is a software-first company. The commercial platform connects to e
 ## Key positioning
 
 - Brand message: Understand. Simulate. Optimize. Control.
-- Integrates with BACnet/IP, Modbus TCP, and MQTT without rip-and-replace
+- Integrates with BACnet, Modbus TCP, and MQTT without rip-and-replace
 - Control authority is staged and supervised; do not describe as unconstrained autonomy
 - Do not invent customer performance statistics, partner logos, or unverified addresses
 
