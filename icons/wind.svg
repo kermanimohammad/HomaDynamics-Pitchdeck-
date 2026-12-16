@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="wind-title">
+  <title id="wind-title">Airflow / Ductwork</title>
+  <style>
+    .wind-line {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 0;
+      animation: wind-flow 3.2s cubic-bezier(.45,.05,.4,.95) infinite;
+    }
+    #wind-line-1 { animation-delay: 0s; }
+    #wind-line-2 { animation-delay: .35s; }
+    #wind-line-3 { animation-delay: .7s; }
+    @keyframes wind-flow {
+      0%   { stroke-dashoffset: 100; opacity: 0; }
+      8%   { opacity: 1; }
+      45%  { stroke-dashoffset: 0; opacity: 1; }
+      70%  { stroke-dashoffset: 0; opacity: 1; }
+      92%  { opacity: 0.9; }
+      100% { stroke-dashoffset: -100; opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wind-line { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="wind-badge" x1="14" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a6f9e" />
+      <stop offset="1" stop-color="#0c2a45" />
+    </linearGradient>
+    <linearGradient id="wind-ring" x1="12" y1="12" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ff3ff" />
+      <stop offset="1" stop-color="#4b9fea" />
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="48" cy="48" r="44" fill="url(#wind-badge)" />
+  <circle cx="48" cy="48" r="44" fill="none" stroke="url(#wind-ring)" stroke-width="2.5" />
+  <circle cx="48" cy="48" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- airflow lines -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+    <!-- top: curls up at the end -->
+    <path id="wind-line-1" class="wind-line" pathLength="100" stroke="#ffffff" d="M22 38 H52 C 62 38 66 30 60 26 C 56 23.5 51 26 52 30" />
+    <!-- middle: long, straight with end curl down -->
+    <path id="wind-line-2" class="wind-line" pathLength="100" stroke="#7aeaf6" d="M16 49 H64 C 74 49 77 57 71 60.5 C 67 62.5 63 60 64 56.5" />
+    <!-- bottom: short -->
+    <path id="wind-line-3" class="wind-line" pathLength="100" stroke="#ffffff" d="M26 60 H46 C 53 60 55 66 50 68.5 C 47 70 43.5 68 44.5 65.5" />
+  </g>
+</svg>

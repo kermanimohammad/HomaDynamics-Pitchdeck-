@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="pump-title">
+  <title id="pump-title">Pumps &amp; Piping</title>
+  <style>
+    #pump-impeller {
+      transform-box: view-box;
+      transform-origin: 50px 56px;
+      animation: pump-spin 1.4s linear infinite;
+    }
+    .pump-flow-dash {
+      stroke-dasharray: 3 5;
+      animation: pump-dash 0.9s linear infinite;
+    }
+    .pump-chevron { animation: pump-chev 1.8s ease-in-out infinite; }
+    .pump-chevron-out { animation-delay: .9s; }
+    @keyframes pump-spin { to { transform: rotate(360deg); } }
+    @keyframes pump-dash { to { stroke-dashoffset: -8; } }
+    @keyframes pump-chev {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #pump-impeller, .pump-flow-dash, .pump-chevron { animation: none; }
+      .pump-flow-dash { display: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="pump-badge" x1="14" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a6f9e" />
+      <stop offset="1" stop-color="#0c2a45" />
+    </linearGradient>
+    <linearGradient id="pump-ring" x1="12" y1="12" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ff3ff" />
+      <stop offset="1" stop-color="#4b9fea" />
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="48" cy="48" r="44" fill="url(#pump-badge)" />
+  <circle cx="48" cy="48" r="44" fill="none" stroke="url(#pump-ring)" stroke-width="2.5" />
+  <circle cx="48" cy="48" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- pipes -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- inlet (cold side) -->
+    <path id="pump-in" stroke="#7aeaf6" stroke-width="5" d="M16 56 H32" />
+    <!-- outlet -->
+    <path id="pump-out" stroke="#ffffff" stroke-width="5" d="M50 38 V27 H76" />
+  </g>
+
+  <!-- flowing dashes inside pipes -->
+  <g fill="none" stroke="#0c2a45" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path class="pump-flow-dash" d="M16 56 H32" />
+    <path class="pump-flow-dash" d="M50 38 V27 H76" />
+  </g>
+
+  <!-- pump casing -->  <circle cx="50" cy="56" r="17" fill="#0c2a45" stroke="#ffffff" stroke-width="4" />
+
+  <!-- impeller -->
+  <g id="pump-impeller" fill="none" stroke="#7aeaf6" stroke-width="3.2" stroke-linecap="round">
+    <path id="pump-vane" d="M50 56 C 50 51 52.5 47.5 57 47" />
+    <use href="#pump-vane" transform="rotate(120 50 56)" />
+    <use href="#pump-vane" transform="rotate(240 50 56)" />
+  </g>
+  <circle cx="50" cy="56" r="3.2" fill="#ffffff" />
+
+  <!-- flow chevrons (dark on pipe) -->
+  <g fill="none" stroke="#0c2a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path class="pump-chevron" d="M21.5 52.8 L24.7 56 L21.5 59.2" />
+    <path class="pump-chevron pump-chevron-out" d="M62 24 L65.2 27 L62 30" />
+  </g>
+</svg>

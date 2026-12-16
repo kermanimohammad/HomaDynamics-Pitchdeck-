@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="sensor-title">
+  <title id="sensor-title">Sensors &amp; Control</title>
+  <style>
+    .sensor-wave {
+      opacity: 1;
+      animation: sensor-ripple 2.4s ease-in-out infinite;
+    }
+    #sensor-wave-1, #sensor-wave-3 { animation-delay: 0s; }
+    #sensor-wave-2, #sensor-wave-4 { animation-delay: .45s; }
+    #sensor-node-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sensor-halo 2.4s ease-out infinite;
+    }
+    @keyframes sensor-ripple {
+      0%   { opacity: 0.15; }
+      25%  { opacity: 1; }
+      60%  { opacity: 1; }
+      100% { opacity: 0.15; }
+    }
+    @keyframes sensor-halo {
+      0%   { transform: scale(0.8); opacity: 0.6; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sensor-wave, #sensor-node-halo { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sensor-badge" x1="14" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a6f9e" />
+      <stop offset="1" stop-color="#0c2a45" />
+    </linearGradient>
+    <linearGradient id="sensor-ring" x1="12" y1="12" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ff3ff" />
+      <stop offset="1" stop-color="#4b9fea" />
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="48" cy="48" r="44" fill="url(#sensor-badge)" />
+  <circle cx="48" cy="48" r="44" fill="none" stroke="url(#sensor-ring)" stroke-width="2.5" />
+  <circle cx="48" cy="48" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- signal waves (right + left) -->
+  <g fill="none" stroke-linecap="round" stroke-width="3.5">
+    <path id="sensor-wave-1" class="sensor-wave" stroke="#ffffff" d="M58 38 A14 14 0 0 1 58 58" />
+    <path id="sensor-wave-2" class="sensor-wave" stroke="#7aeaf6" d="M65 31 A24 24 0 0 1 65 65" />
+    <path id="sensor-wave-3" class="sensor-wave" stroke="#ffffff" d="M38 38 A14 14 0 0 0 38 58" />
+    <path id="sensor-wave-4" class="sensor-wave" stroke="#7aeaf6" d="M31 31 A24 24 0 0 0 31 65" />
+  </g>
+
+  <!-- sensor node -->
+  <circle id="sensor-node-halo" cx="48" cy="48" r="9" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5" />
+  <circle id="sensor-node" cx="48" cy="48" r="6" fill="#ffffff" />
+  <circle cx="48" cy="48" r="2.2" fill="#0c2a45" />
+</svg>

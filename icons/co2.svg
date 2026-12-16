@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="co2-title">
+  <title id="co2-title">CO2 / Air Quality</title>
+  <style>
+    #co2-cloud, #co2-label {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: co2-float 3.4s ease-in-out infinite;
+    }
+    #co2-label { animation: co2-float 3.4s ease-in-out infinite, co2-glow 3.4s ease-in-out infinite; }
+    @keyframes co2-float {
+      0%, 100% { transform: translateY(2px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes co2-glow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #co2-cloud, #co2-label { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="co2-badge" x1="14" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a6f9e" />
+      <stop offset="1" stop-color="#0c2a45" />
+    </linearGradient>
+    <linearGradient id="co2-ring" x1="12" y1="12" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ff3ff" />
+      <stop offset="1" stop-color="#4b9fea" />
+    </linearGradient>
+    <linearGradient id="co2-fill" x1="0" y1="20" x2="0" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#b9ecf6" />
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="48" cy="48" r="44" fill="url(#co2-badge)" />
+  <circle cx="48" cy="48" r="44" fill="none" stroke="url(#co2-ring)" stroke-width="2.5" />
+  <circle cx="48" cy="48" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- cloud -->
+  <path id="co2-cloud" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"
+    d="M32 66 H66 A11 11 0 0 0 66 44 A14 14 0 0 0 40 38 A14 14 0 0 0 32 66 Z" />
+  <!-- label -->
+  <text id="co2-label" x="49" y="59" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+    font-weight="800" font-size="17" fill="#7aeaf6">CO<tspan font-size="10" dy="4">2</tspan></text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="heat-title">
+  <title id="heat-title">Heating / Heat Recovery</title>
+  <style>
+    #heat-flame {
+      transform-box: view-box;
+      transform-origin: 48px 66px;
+      animation: heat-flicker 1.6s ease-in-out infinite;
+    }
+    #heat-inner {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: heat-inner 1.1s ease-in-out infinite;
+    }
+    #heat-core {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: heat-core 0.9s ease-in-out infinite;
+    }
+    #heat-wave {
+      stroke-dasharray: 10 5;
+      animation: heat-wave 1.8s linear infinite;
+    }
+    @keyframes heat-flicker {
+      0%, 100% { transform: scale(1, 1) skewX(0deg); }
+      25% { transform: scale(0.97, 1.05) skewX(-2.5deg); }
+      50% { transform: scale(1.02, 0.96) skewX(1.5deg); }
+      75% { transform: scale(0.98, 1.04) skewX(2.5deg); }
+    }
+    @keyframes heat-inner {
+      0%, 100% { transform: scale(1, 1); }
+      50% { transform: scale(0.94, 1.1); }
+    }
+    @keyframes heat-core {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2, 1.3); opacity: 0.75; }
+    }
+    @keyframes heat-wave {
+      to { stroke-dashoffset: -30; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #heat-flame, #heat-inner, #heat-core, #heat-wave { animation: none; }
+      #heat-wave { stroke-dasharray: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="heat-badge" x1="14" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a6f9e" />
+      <stop offset="1" stop-color="#0c2a45" />
+    </linearGradient>
+    <linearGradient id="heat-ring" x1="12" y1="12" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ff3ff" />
+      <stop offset="1" stop-color="#4b9fea" />
+    </linearGradient>
+    <linearGradient id="heat-flame-outer" x1="48" y1="18" x2="48" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#b9ecf6" />
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="48" cy="48" r="44" fill="url(#heat-badge)" />
+  <circle cx="48" cy="48" r="44" fill="none" stroke="url(#heat-ring)" stroke-width="2.5" />
+  <circle cx="48" cy="48" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- flame -->
+  <g id="heat-flame">
+    <!-- outer flame -->
+    <path id="heat-outer" fill="url(#heat-flame-outer)"
+      d="M48 18 C 50 27 62 33 62 48 C 62 58.5 55.5 66 48 66 C 40.5 66 34 58.5 34 48 C 34 42 37 38 40 35 C 40.5 40 42.5 42 45 42.5 C 43 33 44 24 48 18 Z" />
+    <!-- inner flame -->
+    <path id="heat-inner" fill="#0c2a45"
+      d="M48 62 C 43.5 62 40.5 58.5 40.5 54.5 C 40.5 50 44 47.5 45.5 44 C 47 46.5 48.5 47 49.5 46.5 C 52 49.5 55.5 51 55.5 54.5 C 55.5 58.5 52.5 62 48 62 Z" />
+    <path id="heat-core" fill="#7aeaf6"
+      d="M48 61 C 45.8 61 44.3 59.3 44.3 57.3 C 44.3 55.3 46.3 54 47.5 52 C 48.5 53.5 51.7 55 51.7 57.3 C 51.7 59.3 50.2 61 48 61 Z" />
+  </g>
+
+  <!-- heat waves under flame -->
+  <g fill="none" stroke="#7aeaf6" stroke-width="3" stroke-linecap="round">
+    <path id="heat-wave" d="M32 74 C 36 71 40 77 44 74 C 48 71 52 77 56 74 C 60 71 62 74 64 74" />
+  </g>
+</svg>

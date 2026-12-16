@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="construction-title">
+  <title id="construction-title">Construction</title>
+  <style>
+    #construction-hat {
+      transform-box: view-box;
+      transform-origin: 48px 65px;
+      animation: construction-hop 2.6s ease-in-out infinite;
+    }
+    #construction-ridge { animation: construction-glow 2.6s ease-in-out infinite; }
+    @keyframes construction-hop {
+      0%, 55%, 100% { transform: translateY(0) rotate(0deg); }
+      15% { transform: translateY(-5px) rotate(-3deg); }
+      30% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-2px) rotate(2deg); }
+    }
+    @keyframes construction-glow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #construction-hat, #construction-ridge { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="construction-badge" x1="14" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a6f9e" />
+      <stop offset="1" stop-color="#0c2a45" />
+    </linearGradient>
+    <linearGradient id="construction-ring" x1="12" y1="12" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ff3ff" />
+      <stop offset="1" stop-color="#4b9fea" />
+    </linearGradient>
+    <linearGradient id="construction-fill" x1="0" y1="20" x2="0" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#b9ecf6" />
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="48" cy="48" r="44" fill="url(#construction-badge)" />
+  <circle cx="48" cy="48" r="44" fill="none" stroke="url(#construction-ring)" stroke-width="2.5" />
+  <circle cx="48" cy="48" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- hard hat -->
+  <g id="construction-hat">
+  <path id="construction-dome" fill="url(#construction-fill)" d="M25 58 C 25 40 35 29 48 29 C 61 29 71 40 71 58 Z" />
+  <rect id="construction-ridge" x="44.5" y="27" width="7" height="31" rx="3" fill="#7aeaf6" />
+  <path d="M33 40 C 36 36 40 34 44 33.5" fill="none" stroke="#0c2a45" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45" />
+  <rect id="construction-brim" x="19" y="57" width="58" height="8" rx="4" fill="#ffffff" />
+  <rect x="19" y="57" width="58" height="8" rx="4" fill="none" stroke="#0c2a45" stroke-opacity="0.35" stroke-width="1.2" />
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="green-title">
+  <title id="green-title">Greenery / Sustainability</title>
+  <style>
+    #green-leaf, #green-vein, #green-veinlets, #green-dot {
+      transform-box: view-box;
+      transform-origin: 25px 72px;
+      animation: green-sway 4s ease-in-out infinite;
+    }
+    #green-dot { animation-name: green-sway, green-glow; animation-duration: 4s, 2s; animation-iteration-count: infinite, infinite; animation-timing-function: ease-in-out, ease-in-out; }
+    @keyframes green-sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(4deg); }
+    }
+    @keyframes green-glow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #green-leaf, #green-vein, #green-veinlets, #green-dot { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="green-badge" x1="14" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a6f9e" />
+      <stop offset="1" stop-color="#0c2a45" />
+    </linearGradient>
+    <linearGradient id="green-ring" x1="12" y1="12" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ff3ff" />
+      <stop offset="1" stop-color="#4b9fea" />
+    </linearGradient>
+    <linearGradient id="green-fill" x1="0" y1="20" x2="0" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#b9ecf6" />
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="48" cy="48" r="44" fill="url(#green-badge)" />
+  <circle cx="48" cy="48" r="44" fill="none" stroke="url(#green-ring)" stroke-width="2.5" />
+  <circle cx="48" cy="48" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- leaf -->
+  <path id="green-leaf" fill="url(#green-fill)"
+    d="M29 67 C 26 44 42 27 69 27 C 71 53 55 70 29 67 Z" />
+  <!-- stem + vein -->
+  <path id="green-vein" fill="none" stroke="#0c2a45" stroke-width="2.8" stroke-linecap="round"
+    d="M24 73 L31 66 C 41 54 52 43 62 35" />
+  <g id="green-veinlets" fill="none" stroke="#0c2a45" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7">
+    <path d="M40 55 L40 46" />
+    <path d="M47 48 L47 40" />
+    <path d="M42 56 L51 56" />
+    <path d="M50 49 L58 49" />
+  </g>
+  <circle id="green-dot" cx="69" cy="27" r="2.6" fill="#7aeaf6" />
+</svg>

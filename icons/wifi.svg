@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="wifi-title">
+  <title id="wifi-title">Wi-Fi / Wireless Connectivity</title>
+  <style>
+    .wifi-arc { animation: wifi-scan 2s ease-in-out infinite; }
+    #wifi-arc-1 { animation-delay: 0s; }
+    #wifi-arc-2 { animation-delay: .25s; }
+    #wifi-arc-3 { animation-delay: .5s; }
+    #wifi-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wifi-dot 2s ease-in-out infinite;
+    }
+    @keyframes wifi-scan {
+      0%, 100% { opacity: 0.18; }
+      20%, 55% { opacity: 1; }
+    }
+    @keyframes wifi-dot {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.25); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wifi-arc, #wifi-dot { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="wifi-badge" x1="14" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a6f9e" />
+      <stop offset="1" stop-color="#0c2a45" />
+    </linearGradient>
+    <linearGradient id="wifi-ring" x1="12" y1="12" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ff3ff" />
+      <stop offset="1" stop-color="#4b9fea" />
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="48" cy="48" r="44" fill="url(#wifi-badge)" />
+  <circle cx="48" cy="48" r="44" fill="none" stroke="url(#wifi-ring)" stroke-width="2.5" />
+  <circle cx="48" cy="48" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- wi-fi arcs (inner to outer) -->
+  <g fill="none" stroke-linecap="round" stroke-width="4">
+    <path id="wifi-arc-1" class="wifi-arc" stroke="#ffffff" d="M40.2 56.2 A11 11 0 0 1 55.8 56.2" />
+    <path id="wifi-arc-2" class="wifi-arc" stroke="#7aeaf6" d="M32.4 48.4 A22 22 0 0 1 63.6 48.4" />
+    <path id="wifi-arc-3" class="wifi-arc" stroke="#ffffff" d="M24.7 40.7 A33 33 0 0 1 71.3 40.7" />
+  </g>
+
+  <!-- node dot -->
+  <circle id="wifi-dot" cx="48" cy="64" r="4.2" fill="#ffffff" />
+</svg>

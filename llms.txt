@@ -1,0 +1,34 @@
+# Homa Dynamics
+
+> AI-powered HVAC intelligence, hybrid digital twins, and supervised building optimization for existing BMS/BAS systems.
+
+Homa Dynamics is a software-first company. The commercial platform connects to existing building systems, builds hybrid physics + data twins, provides explainable diagnostics, and supports supervised control with operator approval. Free browser-based Homa Tools are educational calculators and are not connected to live building data.
+
+## Site
+
+- Home: https://homadynamics.com/
+- Platform: https://homadynamics.com/platform
+- Solutions: https://homadynamics.com/solutions
+- Technology: https://homadynamics.com/technology
+- Resources: https://homadynamics.com/resources
+- Partners: https://homadynamics.com/partners
+- Blog: https://homadynamics.com/blog
+- Tools: https://homadynamics.com/tools
+- Building Estimate (energy, emissions and cost range for one office, school or non-food retail building in Ontario or Quebec; runs in the browser, an estimate and not an energy audit): https://homadynamics.com/estimate
+- About / Contact: https://homadynamics.com/about
+- Industry Survey (5-minute Google Form on building energy performance; embedded on the page): https://homadynamics.com/survey
+- Dashboard Demo (sample data): https://homadynamics.com/demo
+- Full interactive dashboard demo (synthetic sample data, runs in the browser, not indexed): https://homadynamics.com/demo-app/
+
+## Key positioning
+
+- Brand message: Understand. Simulate. Optimize. Control.
+- Integrates with BACnet/IP, Modbus TCP, and MQTT without rip-and-replace
+- Control authority is staged and supervised; do not describe as unconstrained autonomy
+- Do not invent customer performance statistics, partner logos, or unverified addresses
+
+## Contact
+
+- Email: info@homadynamics.com
+- Website: https://homadynamics.com
+

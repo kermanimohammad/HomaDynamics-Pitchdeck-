@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://homadynamics.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://homadynamics.com/platform</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://homadynamics.com/solutions</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://homadynamics.com/technology</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://homadynamics.com/resources</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://homadynamics.com/partners</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://homadynamics.com/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://homadynamics.com/blog/hybrid-digital-twins-for-hvac</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://homadynamics.com/blog/supervised-control-not-black-box</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://homadynamics.com/blog/connecting-without-rip-and-replace</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://homadynamics.com/blog/free-tools-vs-platform</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://homadynamics.com/tools</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://homadynamics.com/tools/cop-eer</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://homadynamics.com/tools/chiller-performance</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://homadynamics.com/tools/energy-savings</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://homadynamics.com/tools/load-estimator</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://homadynamics.com/tools/psychrometrics</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://homadynamics.com/tools/airflow-duct</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://homadynamics.com/tools/carbon-emissions</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://homadynamics.com/tools/hvac-fault-checker</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://homadynamics.com/estimate</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://homadynamics.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://homadynamics.com/survey</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://homadynamics.com/demo</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+</urlset>

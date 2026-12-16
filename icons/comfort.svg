@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="comfort-title">
+  <title id="comfort-title">Occupant Comfort</title>
+  <style>
+    #comfort-eyes circle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: comfort-blink 4.4s ease-in-out infinite;
+    }
+    #comfort-smile {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: comfort-smile 4.4s ease-in-out infinite;
+    }
+    @keyframes comfort-blink {
+      0%, 90%, 100% { transform: scaleY(1); }
+      94% { transform: scaleY(0.1); }
+    }
+    @keyframes comfort-smile {
+      0%, 100% { transform: scale(1, 1); }
+      45% { transform: scale(1.1, 1.25); }
+      70% { transform: scale(1.04, 1.08); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #comfort-eyes circle, #comfort-smile { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="comfort-badge" x1="14" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a6f9e" />
+      <stop offset="1" stop-color="#0c2a45" />
+    </linearGradient>
+    <linearGradient id="comfort-ring" x1="12" y1="12" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ff3ff" />
+      <stop offset="1" stop-color="#4b9fea" />
+    </linearGradient>
+    <linearGradient id="comfort-fill" x1="0" y1="20" x2="0" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#b9ecf6" />
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="48" cy="48" r="44" fill="url(#comfort-badge)" />
+  <circle cx="48" cy="48" r="44" fill="none" stroke="url(#comfort-ring)" stroke-width="2.5" />
+  <circle cx="48" cy="48" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- face -->
+  <circle id="comfort-face" cx="48" cy="48" r="22" fill="none" stroke="#ffffff" stroke-width="4" />
+  <g id="comfort-eyes" fill="#ffffff">
+    <circle id="comfort-eye-l" cx="40" cy="42" r="3" />
+    <circle id="comfort-eye-r" cx="56" cy="42" r="3" />
+  </g>
+  <path id="comfort-smile" fill="none" stroke="#7aeaf6" stroke-width="4" stroke-linecap="round"
+    d="M37 53 C 41 62 55 62 59 53" />
+</svg>

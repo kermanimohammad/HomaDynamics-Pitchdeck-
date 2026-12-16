@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="graph-title">
+  <title id="graph-title">Analytics / Graph</title>
+  <style>
+    .graph-bar {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: graph-grow 4.2s cubic-bezier(.3,.7,.3,1) infinite;
+    }
+    #graph-bar-2 { animation-delay: .12s; }
+    #graph-bar-3 { animation-delay: .24s; }
+    #graph-bar-4 { animation-delay: .36s; }
+    #graph-line {
+      stroke-dasharray: 100;
+      animation: graph-draw 4.2s ease-in-out infinite;
+    }
+    #graph-dots { animation: graph-dots 4.2s ease-in-out infinite; }
+    @keyframes graph-grow {
+      0% { transform: scaleY(0.05); }
+      22%, 80% { transform: scaleY(1); }
+      95%, 100% { transform: scaleY(0.05); }
+    }
+    @keyframes graph-draw {
+      0%, 18% { stroke-dashoffset: 100; opacity: 1; }
+      45%, 80% { stroke-dashoffset: 0; opacity: 1; }
+      95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes graph-dots {
+      0%, 46% { opacity: 0; }
+      56%, 80% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .graph-bar, #graph-line, #graph-dots { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="graph-badge" x1="14" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a6f9e" />
+      <stop offset="1" stop-color="#0c2a45" />
+    </linearGradient>
+    <linearGradient id="graph-ring" x1="12" y1="12" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ff3ff" />
+      <stop offset="1" stop-color="#4b9fea" />
+    </linearGradient>
+    <linearGradient id="graph-fill" x1="0" y1="20" x2="0" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#b9ecf6" />
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="48" cy="48" r="44" fill="url(#graph-badge)" />
+  <circle cx="48" cy="48" r="44" fill="none" stroke="url(#graph-ring)" stroke-width="2.5" />
+  <circle cx="48" cy="48" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- baseline -->
+  <path d="M22 69 H74" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round" />
+  <!-- bars -->
+  <g id="graph-bars" fill="url(#graph-fill)">
+    <rect id="graph-bar-1" class="graph-bar" x="25" y="55" width="9" height="14" rx="2" />
+    <rect id="graph-bar-2" class="graph-bar" x="38" y="47" width="9" height="22" rx="2" />
+    <rect id="graph-bar-3" class="graph-bar" x="51" y="51" width="9" height="18" rx="2" />
+    <rect id="graph-bar-4" class="graph-bar" x="64" y="38" width="9" height="31" rx="2" />
+  </g>
+  <!-- trend line -->
+  <path id="graph-line" pathLength="100" fill="none" stroke="#7aeaf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+    d="M29.5 44 L42.5 34 L55.5 38 L68.5 25" />
+  <g id="graph-dots" fill="#0c2a45" stroke="#7aeaf6" stroke-width="2.2">
+    <circle cx="29.5" cy="44" r="2.6" />
+    <circle cx="42.5" cy="34" r="2.6" />
+    <circle cx="55.5" cy="38" r="2.6" />
+    <circle cx="68.5" cy="25" r="2.6" />
+  </g>
+</svg>

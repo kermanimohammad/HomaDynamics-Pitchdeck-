@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="temperature-title">
+  <title id="temperature-title">Temperature</title>
+  <style>
+    #temperature-mercury {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: temperature-level 4s ease-in-out infinite;
+    }
+    #temperature-bulb { animation: temperature-glow 4s ease-in-out infinite; }
+    @keyframes temperature-level {
+      0%, 100% { transform: scaleY(0.2); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes temperature-glow {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #temperature-mercury, #temperature-bulb { animation: none; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="temperature-badge" x1="14" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a6f9e" />
+      <stop offset="1" stop-color="#0c2a45" />
+    </linearGradient>
+    <linearGradient id="temperature-ring" x1="12" y1="12" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ff3ff" />
+      <stop offset="1" stop-color="#4b9fea" />
+    </linearGradient>
+    <linearGradient id="temperature-fill" x1="0" y1="20" x2="0" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#b9ecf6" />
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <circle cx="48" cy="48" r="44" fill="url(#temperature-badge)" />
+  <circle cx="48" cy="48" r="44" fill="none" stroke="url(#temperature-ring)" stroke-width="2.5" />
+  <circle cx="48" cy="48" r="38" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- tube -->
+  <rect id="temperature-tube" x="41" y="23" width="14" height="40" rx="7" fill="none" stroke="#ffffff" stroke-width="3.5" />
+  <!-- bulb -->
+  <circle id="temperature-bulb" cx="48" cy="66" r="10" fill="#0c2a45" stroke="#ffffff" stroke-width="3.5" />
+  <circle cx="48" cy="66" r="5.5" fill="#7aeaf6" />
+  <!-- mercury -->
+  <rect id="temperature-mercury" x="45.5" y="40" width="5" height="26" rx="2.5" fill="#7aeaf6" />
+  <!-- ticks -->
+  <g stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+    <path d="M61 30 H67" />
+    <path d="M61 38 H65" />
+    <path d="M61 46 H67" />
+    <path d="M61 54 H65" />
+  </g>
+</svg>
