@@ -1,1 +1,0 @@
-import{j as t}from"./three-BjfAENhG.js";import{L as o}from"./index-CWmOxZfw.js";function p({to:r,children:a,variant:e="primary",className:n="",external:m=!1}){const s=`${e==="primary"?"btn-primary":"btn-secondary"} ${n}`;return m?t.jsx("a",{href:r,className:s,target:"_blank",rel:"noreferrer",children:a}):t.jsx(o,{to:r,className:s,children:a})}export{p as B};
