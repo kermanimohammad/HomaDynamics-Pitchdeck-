@@ -1,0 +1,1 @@
+import{r as t}from"./index-wYCoRV0S.js";const e=typeof window>"u"?void 0:window.matchMedia("(max-width: 70rem)");function o(){return t.useSyncExternalStore(n=>(e==null||e.addEventListener("change",n),()=>e==null?void 0:e.removeEventListener("change",n)),()=>(e==null?void 0:e.matches)??!1)}export{o as u};
