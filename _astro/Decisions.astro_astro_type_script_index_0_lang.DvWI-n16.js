@@ -1,1 +1,0 @@
-import{i as e}from"./motion.DuFxetDI.js";import{t}from"./fit.rIqO4bdM.js";var n=document.querySelector(`[data-log]`);n.addEventListener(`change`,e(n,()=>n.querySelector(`label:has(:checked)`)));var r=[...n.querySelectorAll(`input`)],i=t(document.querySelector(`#decisions .detail`),()=>r.findIndex(e=>e.checked));n.addEventListener(`change`,i.update);
